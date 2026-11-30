@@ -35,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b0d610e9.js";
+            window.path_to_searchindex_js = "searchindex-0044ed58.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0691c85c.js"></script>
+        <script src="toc-8fcf15b9.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -1375,7 +1375,7 @@ below shows a summary of past, current, and planned assignments:</p>
 <tr><td><a href="#a1-monster-battle">A1: Monster Battle</a></td><td>20</td><td>Sunday, 2026-10-18</td></tr>
 <tr><td><a href="#a2-maze-solver">A2: Maze Solver</a></td><td>20</td><td>Sunday, 2026-11-08</td></tr>
 <tr><td><a href="#a3-sorting-experiment">A3: Sorting Experiment</a></td><td>20</td><td>Sunday, 2026-12-06</td></tr>
-<tr><td><a href="#assignments">A4: Minimax Tree</a></td><td>20</td><td>Thursday, 2026-12-10</td></tr>
+<tr><td><a href="#a4-minimax-tree">A4: Minimax Tree</a></td><td>20</td><td>Thursday, 2026-12-10</td></tr>
 </tbody>
 </table>
 </div>
@@ -2434,6 +2434,371 @@ the experiment to receive credit for this task. If you revise the assignment and
 complete additional algorithms, then you must update this task to include them
 or it will be marked incomplete on the revision.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="a4-minimax-tree"><a class="header" href="#a4-minimax-tree">A4: Minimax Tree</a></h1>
+<p>This assignment involves implementing a naive minimax algorithm that can play
+reversi. A lot of code will be provided for you, but you’ll be implementing the
+minimax part.</p>
+<p>This assignment involves the following topics:</p>
+<ul>
+<li>Implementing simple tree and list data structures</li>
+<li>Writing a heuristic function for a boardgame</li>
+<li>Recursively generating a tree of possible game states</li>
+<li>Recursively evaluating game states using a naive minimax algorithm</li>
+</ul>
+<h2 id="submission-3"><a class="header" href="#submission-3">Submission</a></h2>
+<p>Submit this assignment on Canvas, attaching the following files:</p>
+<ul>
+<li>Heuristic.java</li>
+<li>Your list and tree classes, named appropriately</li>
+<li>Minimax.java</li>
+</ul>
+<p>Please don’t zip them or include extra files with them.</p>
+<h2 id="aia-policy-3"><a class="header" href="#aia-policy-3">AIA Policy</a></h2>
+<p>Our usual <a href="#academic-integrity-and-accountability-aia-policy">AIA Policy</a> applies to this assignment. In
+addition to that policy:</p>
+<ul>
+<li>You must base your heuristic function on the advice given in the assignment
+and your own testing and experimentation. You are not allowed to look up a
+strong heuristic function and use that.</li>
+<li>You are allowed to reuse material from your lap assignments on this project.</li>
+</ul>
+<p>I also want to note that our usual no AI policy still applies to this
+assignment. We’re implementing something that is often referred to as an AI, but
+that does not change anything about the class’s ban on LLMs and other “AI”
+tools.</p>
+<h2 id="code-restrictions-3"><a class="header" href="#code-restrictions-3">Code Restrictions</a></h2>
+<p>You may only use parts of the Java API that we covered during class. Do not use
+any static variables in your program unless they are marked <code>final</code> and store
+immutable data (such as primitives or <code>Strings</code>, not arrays).</p>
+<h2 id="reversi"><a class="header" href="#reversi">Reversi</a></h2>
+<p>We’ll discuss the game of reversi in class, but you can read the wikipedia
+article if you’d like an explanation of the game:
+<a href="https://en.wikipedia.org/wiki/Reversi">https://en.wikipedia.org/wiki/Reversi</a>.</p>
+<p>I’ve written a lot of starter code, which I’ve compiled into a <code>.jar</code> file. You
+don’t need to read any of my starter code for this assignment. Everything you
+need to know is covered in the public API, which is included below. However, the
+<code>.jar</code> includes the source code if you’d like to read through it.</p>
+<p>The starter code can also be run on its own to play a game of reversi against
+yourself or someone else using the same computer:</p>
+<pre><code class="language-bash">java -jar reversi-0.1.0.jar
+</code></pre>
+<h3 id="using-the-jar-library"><a class="header" href="#using-the-jar-library">Using the JAR Library</a></h3>
+<p>The most recent JAR file: <a href="assignments/minimax/reversi-0.1.0.jar">reversi-0.1.0.jar</a></p>
+<p>When you start your project, download the jar linked below and place it into
+your project folder with your source code. To run a file that uses something
+from this <code>.jar</code> file, you need to add a classpath to the <code>java</code> command:</p>
+<pre><code class="language-bash">java -cp "reversi-0.1.0.jar" YourCode.java
+</code></pre>
+<h3 id="viewing-documentation"><a class="header" href="#viewing-documentation">Viewing Documentation</a></h3>
+<p>The most recent documentation:
+<a href="assignments/minimax/reversi_docs-0.1.0.zip">reversi_docs-0.1.0.zip</a></p>
+<p>Download the documentation and unzip it into its own folder. Open the
+<code>index.html</code> file in the documentation folder with your web browser to view the
+documentation. It’s formatted like the Java API documentation and was generated
+from my code’s comments with the <code>javadoc</code> tool.</p>
+<h3 id="updating"><a class="header" href="#updating">Updating</a></h3>
+<p>I’ll post a Canvas announcement if I update the starter code. I plan to do this
+once or twice to add the following missing components:</p>
+<ul>
+<li>test code for the tree and list</li>
+<li>a mechanism to plug your AI into the game so you can play against it</li>
+</ul>
+<h2 id="task-1-heuristic-5-points"><a class="header" href="#task-1-heuristic-5-points">Task 1: Heuristic (5 points)</a></h2>
+<p>The first thing your algorithm will need is a <strong>heuristic function</strong>. This is a
+function that estimates who is winning at a specific point in the game by
+assigning the game a score. A positive number favors black, and a negative
+number favors white.</p>
+<p>We need this heuristic function because our AI won’t be able to fully solve the
+game of reversi. The number of moves it can look ahead is limited by time,
+memory, and the speed of your CPU. This function is used to predict who will win
+the game when we can’t look any further ahead.</p>
+<p>The quality of your heuristic function will determine how good your minimax
+algorithm is at playing reversi. You won’t be graded on its quality as long as
+you meet the requirements.</p>
+<p>For an example of a bad heuristic function, we can just compare the number of
+pieces each player has and assume whoever has more pieces is winning:</p>
+<pre><code class="language-java">public static int heuristic(Reversi game) {
+    return game.blackCount() - game.whiteCount();
+}
+</code></pre>
+<p>Your heuristic should at least be better than this. Here is some advice you can
+use to implement a stronger heuristic function:</p>
+<ul>
+<li>Large numbers of pieces can be flipped in a single move. Owning more pieces
+right now does not mean you’ll still own those pieces at the end of the game.
+In fact, it can often be a liability!</li>
+<li>The corner spaces cannot be flipped, and owning a corner makes it much easier
+to permanently take the pieces near that corner.</li>
+<li>The spaces near the corner, especially the space diagonally adjacent to the
+corner, are often a liability. Owning one of these spaces can make it easier
+for your opponent to capture that corner in the future.</li>
+<li>Having more moves to choose from than your opponent is usually an advantage.
+Having fewer moves can lead to a situation where you’re forced to play a move
+that helps your opponent.</li>
+<li>If the game has ended, then you should assign a score based on who has more
+pieces. You should also assign a much larger score than a game that hasn’t
+ended because you want your algorithm to choose to win or avoid a lost game
+when possible. An easy way to do this is return <code>Integer.MAX_VALUE</code> if black
+has won, <code>Integer.MIN_VALUE</code> if white has won, and <code>0</code> if the game ended in a
+draw.</li>
+</ul>
+<p>Your heuristic function can take as many of the above factors into account as
+you would like, as well as any other factors you think will improve its
+accuracy. However, your heuristic function <strong>must not</strong> look ahead any further
+than the current game state! The minimax algorithm handles exploring possible
+future moves.</p>
+<p>If you’re not sure how to get started, try something like this:</p>
+<pre><code class="language-java">public static int heuristic(Reversi game) {
+    int blackScore = 0;
+    int whiteScore = 0;
+
+    if (???) { // check for something that favors black
+        // award black however many points you think is appropriate
+        blackScore += ???;
+    }
+
+    // TODO: repeat the check for white
+
+    // TODO: continue checking as many conditions as you want and awarding
+    // points to each player as needed
+
+    // the final score is the difference between each player's score
+    return blackScore - whiteScore;
+}
+</code></pre>
+<p>Include comments explaining each part of your heuristic function and why you
+believe it’s important.</p>
+<h3 id="requirements-6"><a class="header" href="#requirements-6">Requirements</a></h3>
+<ul>
+<li>Your heuristic function checks at least two criteria. You can use any of the
+examples given above or criteria you come up with on your own.</li>
+<li>Your heuristic function performs the same checks for each player. For example,
+if black earns a point for each corner they control, then white should also
+earn one point for each corner they control. Anything that benefits one player
+would equally benefit the other player if all of the pieces were flipped.
+Failing to account for this will make your heuristic function much worse.</li>
+<li>Your code includes comments explaining each criterion checked by the heuristic
+function.</li>
+</ul>
+<h3 id="tournament"><a class="header" href="#tournament">Tournament</a></h3>
+<p>If you finish your heuristic function in time, then I’ll include it in a
+tournament with everyone else’s heuristics and a few of my own. This tournament
+has no stakes: you don’t get any points or any other reward for winning, just
+bragging rights. I have a few additional requirements for a heuristic to qualify
+for this tournament:</p>
+<ol>
+<li>The function must be submitted on time (see tournament announcement on
+Canvas).</li>
+<li>You must work on and show me your heuristic function during class.</li>
+<li>Your function must run fast enough to be practical in the tournament. I will
+let you know if it is too slow and either give you a chance to fix it or
+disable the most expensive part of the function.</li>
+<li>Your function must be based entirely on criteria that you can explain. You
+cannot, for example, train a neural network and use that as your heuristic
+function in the tournament.</li>
+</ol>
+<p>I will post rankings from the tournament on Canvas so that everyone can see how
+well they did. You can give me a name for your heuristic if you don’t want your
+actual name shown in the rankings.</p>
+<h2 id="task-2-simple-list-2-points"><a class="header" href="#task-2-simple-list-2-points">Task 2: Simple List (2 points)</a></h2>
+<p>Write a list class that implements the <code>SimpleList</code> interface from the starter
+code. You’re free to implement your list using an array or a chain of nodes, and
+you’re free to use code from class or the lab in the implementation.</p>
+<p>You will use this list class to implement a general tree in the next task. It
+should pass the test included in the starter code, which can be run like this:</p>
+<pre><code class="language-java">import reversi.SimpleList;
+import reversi.Tests;
+
+public class TestMyCode {
+    public static void main(String[] args) {
+        SimpleList list = // TODO: instantiate your list
+        Tests.test(list);
+    }
+}
+</code></pre>
+<h3 id="requirements-1-2"><a class="header" href="#requirements-1-2">Requirements</a></h3>
+<ul>
+<li>Your list class implements the <code>SimpleList</code> interface and passes the provided
+test</li>
+</ul>
+<h2 id="task-3-simple-tree-2-points"><a class="header" href="#task-3-simple-tree-2-points">Task 3: Simple Tree (2 points)</a></h2>
+<p>Write a list class that implements the <code>SimpleTree</code> interface from the starter
+code. Your tree must use your list class from the previous task to store its
+child trees. You’re free to use code from class or the lab in the
+implementation.</p>
+<p>You will use this list class to implement your minimax algorithm. It should pass
+the test included in the starter code, which can be run like this:</p>
+<pre><code class="language-java">import reversi.SimpleTree;
+import reversi.Tests;
+
+public class TestMyCode {
+    public static void main(String[] args) {
+        SimpleTree tree = // TODO: instantiate your tree
+        Tests.test(tree);
+    }
+}
+</code></pre>
+<h3 id="requirements-2-2"><a class="header" href="#requirements-2-2">Requirements</a></h3>
+<ul>
+<li>Task 2 is complete</li>
+<li>Your tree class uses your list from task 2 to store its children</li>
+<li>Your tree class implements the <code>SimpleTree</code> interface and passes the provided
+test</li>
+</ul>
+<h2 id="task-4-display-tree-2-points"><a class="header" href="#task-4-display-tree-2-points">Task 4: Display Tree (2 points)</a></h2>
+<p>Create a <code>Minimax</code> class to hold some debugging code and your minimax
+implementation.</p>
+<p>Write a static generic <code>print</code> method that displays a <code>SimpleTree&lt;E&gt;</code>. This
+method will perform a preorder traversal of the tree and display each subtree at
+a greater level of indentation. While this isn’t necessary for the minimax, it
+can be useful for debugging.</p>
+<pre><code class="language-java">public static &lt;E&gt; void print(SimpleTree&lt;E&gt; tree, int indentation) {
+    // TODO: implementation
+}
+</code></pre>
+<p>Some pseudocode for the print method:</p>
+<pre><code>print(tree, indent):
+    print("  ".repeat(indent))
+    println(tree.data)
+    for each child:
+        print(child, indent + 1)
+</code></pre>
+<h3 id="requirements-3-2"><a class="header" href="#requirements-3-2">Requirements</a></h3>
+<ul>
+<li>Tasks 2 and 3 are complete</li>
+<li>Print function correctly performs a preorder traversal</li>
+<li>Each child tree is displayed at a higher level of indentation</li>
+</ul>
+<h2 id="task-5-generate-tree-4-points"><a class="header" href="#task-5-generate-tree-4-points">Task 5: Generate Tree (4 points)</a></h2>
+<p>Add the following <code>State</code> class to your project:</p>
+<pre><code class="language-java">import reversi.Reversi;
+
+public class State {
+    public Reversi game;
+    public Reversi.Pos move;
+    public int score;
+
+    public State(Reversi g, Reversi.Pos m) {
+        game = g;
+        move = m;
+        score = 0;
+    }
+
+    public String toString() {
+        return String.format("State(%s, %s, %d)", game, move, score);
+    }
+}
+</code></pre>
+<p>Add a static <code>generateTree</code> method to <code>Minimax</code>. This function’s job is to
+create a <code>SimpleTree&lt;State&gt;</code> with a given height by recursively generating a
+child tree for each possible move in a game of reversi. The function should look
+like this:</p>
+<pre><code class="language-java">public static SimpleTree&lt;State&gt; generateTree(Reversi game, Reversi.Pos move, int height) {
+    // TODO: write the function
+}
+</code></pre>
+<p>This function should perform the following steps:</p>
+<ul>
+<li>get all legal moves from <code>game</code></li>
+<li>create a new tree
+<ul>
+<li>use the function’s <code>game</code> and <code>move</code> parameters when creating the tree’s
+state</li>
+</ul>
+</li>
+<li><strong>base case</strong>: if height is 0, then return the tree as-is</li>
+<li><strong>recursive case</strong>: if height is not 0
+<ul>
+<li>write a loop that iterates over all of <code>game</code>’s legal moves</li>
+<li>for each move <code>m</code>
+<ul>
+<li>get the game state after applying that move: <code>game.move(m)</code></li>
+<li>call <code>generateTree</code>, passing the new game state, <code>m</code>, and <code>height - 1</code></li>
+<li>add the resulting tree as a child of the tree you made at the start of
+this method</li>
+</ul>
+</li>
+<li>return the finished tree</li>
+</ul>
+</li>
+</ul>
+<h3 id="requirements-4-1"><a class="header" href="#requirements-4-1">Requirements</a></h3>
+<ul>
+<li>Tasks 2 and 3 are complete</li>
+<li>The function performs the steps listed above and generates a tree of game
+states</li>
+</ul>
+<h2 id="task-6-score-tree-5-points"><a class="header" href="#task-6-score-tree-5-points">Task 6: Score Tree (5 points)</a></h2>
+<p>Write a <code>scoreMin</code> method and a <code>scoreMax</code> method to recursively score each game
+state in a <code>SimpleTree&lt;State&gt;</code>. These functions are very similar, with the only
+difference being whether they use the maximum or minimum score from all of the
+subtrees in their recursive case. I’ll include an outline for both so that you
+can see where they differ.</p>
+<pre><code class="language-java">public static void scoreMin(SimpleTree&lt;State&gt; tree) {
+    // TODO: write the function
+}
+
+public static void scoreMax(SimpleTree&lt;State&gt; tree) {
+    // TODO: write the function
+}
+</code></pre>
+<p><code>scoreMin</code> outline:</p>
+<ul>
+<li><strong>base case</strong>: if the tree has no children
+<ul>
+<li>get the tree’s data</li>
+<li>use your heuristic function to evaluate the data’s game</li>
+<li>set the data’s score to the number returned by your heuristic function</li>
+</ul>
+</li>
+<li><strong>recursive case</strong>: if the tree has at least one child
+<ul>
+<li>make a <code>score</code> variable and set it to <code>Integer.MAX_VALUE</code></li>
+<li>for each child of <code>tree</code>:
+<ul>
+<li>call <code>scoreMax</code> on the child tree</li>
+<li>set <code>score</code> equal to the minimum of <code>score</code> and the child’s data’s score</li>
+</ul>
+</li>
+<li>after scoring all child trees and finding the minimum score, set <code>tree</code>’s
+score to <code>score</code></li>
+</ul>
+</li>
+</ul>
+<p><code>scoreMax</code> outline:</p>
+<ul>
+<li><strong>base case</strong>: if the tree has no children (same as <code>scoreMin</code>)
+<ul>
+<li>get the tree’s data</li>
+<li>use your heuristic function to evaluate the data’s game</li>
+<li>set the data’s score to the number returned by your heuristic function</li>
+</ul>
+</li>
+<li><strong>recursive case</strong>: if the tree has at least one child
+<ul>
+<li>make a <code>score</code> variable and set it to <code>Integer.MIN_VALUE</code></li>
+<li>for each child of <code>tree</code>:
+<ul>
+<li>call <code>scoreMin</code> on the child tree</li>
+<li>set <code>score</code> equal to the maximum of <code>score</code> and the child’s data’s score</li>
+</ul>
+</li>
+<li>after scoring all child trees and finding the maximum score, set <code>tree</code>’s
+score to <code>score</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="requirements-5-1"><a class="header" href="#requirements-5-1">Requirements</a></h3>
+<ul>
+<li>Tasks 1-3 and 5 are complete</li>
+<li>Both functions are implemented as specified in the above outlines</li>
+</ul>
+<h2 id="how-to-play"><a class="header" href="#how-to-play">How to Play</a></h2>
+<p>TODO: I need to add directions for setting up your minimax implementation with
+the starter code and playing against your AI. I’ll probably post the assignment
+first and finish this section later. You won’t need this until you’re done with
+the assignment.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="schedule"><a class="header" href="#schedule">Schedule</a></h1>
 <p>This is a tentative schedule for topics, assigned readings, and activities.
 Pages for specific dates include more detailed outlines and examples for those
@@ -2455,11 +2820,11 @@ class meetings. Expect this section to be updated frequently.</p>
 <tr><td>9</td><td>10/20</td><td>10/22</td><td>linked data structures</td><td>ch9</td><td>Monster Battle due 10/18, midterm grades due Wednesday, 10/21</td></tr>
 <tr><td>10</td><td>10/27</td><td>10/29</td><td>queues, generics</td><td>ch3, ch10</td><td>withdraw deadline Friday, 10/30</td></tr>
 <tr><td>11</td><td>11/03</td><td>11/05</td><td>lists</td><td>ch11</td><td></td></tr>
-<tr><td>12</td><td>11/10</td><td>11/12</td><td>trees</td><td>TBA</td><td>Maze Solver due 11/08</td></tr>
+<tr><td>12</td><td>11/10</td><td>11/12</td><td>trees</td><td>none</td><td>Maze Solver due 11/08</td></tr>
 <tr><td>13</td><td>11/17</td><td>11/19</td><td>minimax</td><td></td><td></td></tr>
-<tr><td>Break</td><td>11/24</td><td>11/26</td><td><strong>NO CLASS</strong></td><td></td><td>Sorting Experiment due 11/22</td></tr>
-<tr><td>14</td><td>12/01</td><td>12/03</td><td>TBA</td><td></td><td></td></tr>
-<tr><td>Finals</td><td>12/08</td><td>12/10</td><td><strong>NO CLASS</strong></td><td></td><td>final grades due Monday, 12/14</td></tr>
+<tr><td>Break</td><td>11/24</td><td>11/26</td><td><strong>NO CLASS</strong></td><td></td><td></td></tr>
+<tr><td>14</td><td>12/01</td><td>12/03</td><td>projects, reversi tournament</td><td></td><td></td></tr>
+<tr><td>Finals</td><td>12/08</td><td>12/10</td><td><strong>NO CLASS</strong></td><td></td><td>Sorting Experiment due 12/06, Minimax Tree due 12/10, final grades due Monday, 12/14</td></tr>
 </tbody>
 </table>
 </div>
@@ -6137,11 +6502,44 @@ class.</p>
 <h1 id="week-14-1201-1203"><a class="header" href="#week-14-1201-1203">Week 14 (12/01, 12/03)</a></h1>
 <h2 id="tuesday-agenda-13"><a class="header" href="#tuesday-agenda-13">Tuesday Agenda</a></h2>
 <ul>
-<li>finish assignments</li>
+<li>final project: minimax tree
+<ul>
+<li>task 1 completed during today’s class</li>
+<li>tasks 2-3 should be mostly completed from lab</li>
+<li>task 4 completed any time before deadline</li>
+<li>submit first attempt as soon as you have something!</li>
+</ul>
+</li>
+<li>designing a reversi heuristic
+<ul>
+<li>example: greedy</li>
+<li>factors to consider:
+<ul>
+<li>moves</li>
+<li>corners</li>
+<li>edges</li>
+<li>bigger scores when game is over</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>show me your algorithm during class and it will be part of the tournament</li>
 </ul>
 <h2 id="thursday-agenda-13"><a class="header" href="#thursday-agenda-13">Thursday Agenda</a></h2>
 <ul>
-<li>finish assignments</li>
+<li>reversi tournament
+<ul>
+<li>see results of AI tournament</li>
+<li>no stakes, but you can win bragging rights</li>
+</ul>
+</li>
+<li>if Zach gets everything done in time, then we can play during class
+<ul>
+<li>play against classmates</li>
+<li>play against classmates’ AIs</li>
+<li>requires being on same network, so you won’t be able to join if remote</li>
+</ul>
+</li>
 </ul>
 
                     </main>
