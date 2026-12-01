@@ -34,7 +34,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-0044ed58.js";
+            window.path_to_searchindex_js = "../searchindex-5671f390.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-8fcf15b9.js"></script>
@@ -219,18 +219,18 @@ need to know is covered in the public API, which is included below. However, the
 <code>.jar</code> includes the source code if you’d like to read through it.</p>
 <p>The starter code can also be run on its own to play a game of reversi against
 yourself or someone else using the same computer:</p>
-<pre><code class="language-bash">java -jar reversi-0.1.0.jar
+<pre><code class="language-bash">java -jar reversi-0.2.0.jar
 </code></pre>
 <h3 id="using-the-jar-library"><a class="header" href="#using-the-jar-library">Using the JAR Library</a></h3>
-<p>The most recent JAR file: <a href="./minimax/reversi-0.1.0.jar">reversi-0.1.0.jar</a></p>
+<p>The most recent JAR file: <a href="./minimax/reversi-0.2.0.jar">reversi-0.2.0.jar</a></p>
 <p>When you start your project, download the jar linked below and place it into
 your project folder with your source code. To run a file that uses something
 from this <code>.jar</code> file, you need to add a classpath to the <code>java</code> command:</p>
-<pre><code class="language-bash">java -cp "reversi-0.1.0.jar" YourCode.java
+<pre><code class="language-bash">java -cp "reversi-0.2.0.jar" YourCode.java
 </code></pre>
 <h3 id="viewing-documentation"><a class="header" href="#viewing-documentation">Viewing Documentation</a></h3>
 <p>The most recent documentation:
-<a href="./minimax/reversi_docs-0.1.0.zip">reversi_docs-0.1.0.zip</a></p>
+<a href="./minimax/reversi_docs-0.2.0.zip">reversi_docs-0.2.0.zip</a></p>
 <p>Download the documentation and unzip it into its own folder. Open the
 <code>index.html</code> file in the documentation folder with your web browser to view the
 documentation. It’s formatted like the Java API documentation and was generated
@@ -239,9 +239,10 @@ from my code’s comments with the <code>javadoc</code> tool.</p>
 <p>I’ll post a Canvas announcement if I update the starter code. I plan to do this
 once or twice to add the following missing components:</p>
 <ul>
-<li>test code for the tree and list</li>
 <li>a mechanism to plug your AI into the game so you can play against it</li>
 </ul>
+<p>If I’ve updated the starter code, then delete the JAR file and documentation you
+downloaded and replace them with the latest version linked above.</p>
 <h2 id="task-1-heuristic-5-points"><a class="header" href="#task-1-heuristic-5-points">Task 1: Heuristic (5 points)</a></h2>
 <p>The first thing your algorithm will need is a <strong>heuristic function</strong>. This is a
 function that estimates who is winning at a specific point in the game by
@@ -350,7 +351,7 @@ import reversi.Tests;
 
 public class TestMyCode {
     public static void main(String[] args) {
-        SimpleList list = // TODO: instantiate your list
+        SimpleList&lt;String&gt; list = null; // TODO: instantiate your list
         Tests.test(list);
     }
 }
@@ -372,8 +373,10 @@ import reversi.Tests;
 
 public class TestMyCode {
     public static void main(String[] args) {
-        SimpleTree tree = // TODO: instantiate your tree
-        Tests.test(tree);
+        SimpleTree&lt;String&gt; tree1 = null; // TODO: instantiate your tree
+        SimpleTree&lt;String&gt; tree2 = null; // TODO: instantiate your tree
+        SimpleTree&lt;String&gt; tree3 = null; // TODO: instantiate your tree
+        Tests.test(tree1, tree2, tree3);
     }
 }
 </code></pre>
