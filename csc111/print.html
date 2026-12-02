@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5671f390.js";
+            window.path_to_searchindex_js = "searchindex-dc1cb987.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-8fcf15b9.js"></script>
@@ -2440,8 +2440,8 @@ reversi. A lot of code will be provided for you, but you’ll be implementing th
 minimax part.</p>
 <p>This assignment involves the following topics:</p>
 <ul>
-<li>Implementing simple tree and list data structures</li>
 <li>Writing a heuristic function for a boardgame</li>
+<li>Implementing simple tree and list data structures</li>
 <li>Recursively generating a tree of possible game states</li>
 <li>Recursively evaluating game states using a naive minimax algorithm</li>
 </ul>
@@ -2480,30 +2480,32 @@ need to know is covered in the public API, which is included below. However, the
 <code>.jar</code> includes the source code if you’d like to read through it.</p>
 <p>The starter code can also be run on its own to play a game of reversi against
 yourself or someone else using the same computer:</p>
-<pre><code class="language-bash">java -jar reversi-0.2.0.jar
+<pre><code class="language-bash">java -jar reversi-0.3.0.jar
 </code></pre>
 <h3 id="using-the-jar-library"><a class="header" href="#using-the-jar-library">Using the JAR Library</a></h3>
-<p>The most recent JAR file: <a href="assignments/minimax/reversi-0.2.0.jar">reversi-0.2.0.jar</a></p>
+<p>The most recent JAR file: <a href="assignments/minimax/reversi-0.3.0.jar">reversi-0.3.0.jar</a></p>
 <p>When you start your project, download the jar linked below and place it into
 your project folder with your source code. To run a file that uses something
 from this <code>.jar</code> file, you need to add a classpath to the <code>java</code> command:</p>
-<pre><code class="language-bash">java -cp "reversi-0.2.0.jar" YourCode.java
+<pre><code class="language-bash">java -cp "reversi-0.3.0.jar" YourCode.java
 </code></pre>
 <h3 id="viewing-documentation"><a class="header" href="#viewing-documentation">Viewing Documentation</a></h3>
 <p>The most recent documentation:
-<a href="assignments/minimax/reversi_docs-0.2.0.zip">reversi_docs-0.2.0.zip</a></p>
+<a href="assignments/minimax/reversi_docs-0.3.0.zip">reversi_docs-0.3.0.zip</a></p>
 <p>Download the documentation and unzip it into its own folder. Open the
 <code>index.html</code> file in the documentation folder with your web browser to view the
 documentation. It’s formatted like the Java API documentation and was generated
 from my code’s comments with the <code>javadoc</code> tool.</p>
 <h3 id="updating"><a class="header" href="#updating">Updating</a></h3>
-<p>I’ll post a Canvas announcement if I update the starter code. I plan to do this
-once or twice to add the following missing components:</p>
-<ul>
-<li>a mechanism to plug your AI into the game so you can play against it</li>
-</ul>
-<p>If I’ve updated the starter code, then delete the JAR file and documentation you
-downloaded and replace them with the latest version linked above.</p>
+<p>I’ll post a Canvas announcement whenever I update the starter code. If your
+version of the starter code is out of date, then delete the JAR file and
+documentation you downloaded and replace them with the latest version linked
+above.</p>
+<p>The current version should have everything you need to complete the assignment,
+but the <code>App</code> class’s GUI isn’t very good. I plan to make one more update with a
+better GUI for playing the game. It won’t be necessary to update just for that
+unless you want to play against your minimax algorithm. I will also update if I
+fix any bugs in the current version.</p>
 <h2 id="task-1-heuristic-5-points"><a class="header" href="#task-1-heuristic-5-points">Task 1: Heuristic (5 points)</a></h2>
 <p>The first thing your algorithm will need is a <strong>heuristic function</strong>. This is a
 function that estimates who is winning at a specific point in the game by
@@ -2673,25 +2675,7 @@ can be useful for debugging.</p>
 <li>Each child tree is displayed at a higher level of indentation</li>
 </ul>
 <h2 id="task-5-generate-tree-4-points"><a class="header" href="#task-5-generate-tree-4-points">Task 5: Generate Tree (4 points)</a></h2>
-<p>Add the following <code>State</code> class to your project:</p>
-<pre><code class="language-java">import reversi.Reversi;
-
-public class State {
-    public Reversi game;
-    public Reversi.Pos move;
-    public int score;
-
-    public State(Reversi g, Reversi.Pos m) {
-        game = g;
-        move = m;
-        score = 0;
-    }
-
-    public String toString() {
-        return String.format("State(%s, %s, %d)", game, move, score);
-    }
-}
-</code></pre>
+<p>Import <code>reversi.State</code> in your <code>Minimax</code> file.</p>
 <p>Add a static <code>generateTree</code> method to <code>Minimax</code>. This function’s job is to
 create a <code>SimpleTree&lt;State&gt;</code> with a given height by recursively generating a
 child tree for each possible move in a game of reversi. The function should look
@@ -2796,11 +2780,116 @@ score to <code>score</code></li>
 <li>Tasks 1-3 and 5 are complete</li>
 <li>Both functions are implemented as specified in the above outlines</li>
 </ul>
-<h2 id="how-to-play"><a class="header" href="#how-to-play">How to Play</a></h2>
-<p>TODO: I need to add directions for setting up your minimax implementation with
-the starter code and playing against your AI. I’ll probably post the assignment
-first and finish this section later. You won’t need this until you’re done with
-the assignment.</p>
+<h2 id="better-performance-optional"><a class="header" href="#better-performance-optional">Better Performance (optional)</a></h2>
+<p>The minimax implementation in tasks 5 and 6 was designed to be broken into
+several parts and to be approachable for everyone taking this class. It was not
+designed to be efficient, but it ended up far slower than I intended. Such is
+the risk when designing a new assignment about an algorithm I haven’t used in
+years.</p>
+<p>If you care about playing against your minimax implementation, then you probably
+won’t be satisfied with the assignment’s version of that algorithm. If you feel
+like doing some independent learning, then you can look into what a proper
+minimax looks like and read about technicques like alpha-beta pruning. However,
+if you’d be happy with a modest improvement and want my guidance, then I’ve
+described a better version of the algorithm below that you can use to implement
+<code>reversi.Ai</code>’s <code>growTree</code> method.</p>
+<p>Outline for <code>growTree(tree, height)</code>:</p>
+<ul>
+<li><strong>base case</strong>: <code>height</code> &lt;= 0 OR the game is over
+<ul>
+<li>use your heuristic function to evaluate <code>tree</code>’s game</li>
+<li>set the <code>tree</code>’s score to the number returned by your heuristic function</li>
+</ul>
+</li>
+<li><strong>recursive case</strong>: height &gt; 0 AND the game isn’t over
+<ul>
+<li>make a <code>score</code> variable and set it to <code>Integer.MIN_VALUE</code> if it’s black’s
+turn or <code>Integer.MAX_VALUE</code> if it’s white’s turn</li>
+<li>get the legal moves for tree’s game</li>
+<li>write a loop that iterates over all of <code>game</code>’s legal moves <strong>and</strong> keeps
+track of the current index</li>
+<li>for each move <code>m</code> and index <code>i</code>
+<ul>
+<li>get the child at <code>i</code>:
+<ul>
+<li>if <code>i</code> is less than the <code>tree</code>’s child count, use <code>getChild(i)</code></li>
+<li>otherwise, create a new tree with the game <code>game.move(m)</code> and the move
+<code>m</code></li>
+</ul>
+</li>
+<li>call <code>growTree</code> on the child with a height of <code>height - 1</code></li>
+<li>if it’s black’s turn, then set <code>score</code> to the maximum of <code>score</code> and the
+child’s score</li>
+<li>if it’s white’s turn, then set <code>score</code> to the minimum of <code>score</code> and the
+child’s score</li>
+</ul>
+</li>
+<li>set <code>tree</code>’s score to <code>score</code></li>
+</ul>
+</li>
+</ul>
+<p>Hint: the for loop in the recursive case would look something like this:</p>
+<pre><code class="language-java">Reversi.Moves moves = ...; // get legal moves
+// iterate over moves while tracking the index
+for (int i = 0; i &lt; moves.hasNext(); i++) {
+    // get the next move
+    Reversi.Pos m = moves.next();
+    ... // the rest of the loop
+}
+</code></pre>
+<h2 id="how-to-play-optional"><a class="header" href="#how-to-play-optional">How to Play (optional)</a></h2>
+<p>While your grade does not require you to actually play against your AI, the
+whole point of the assignment is to have a reversi AI that you <em>can</em> play
+against.</p>
+<p>The starter code includes an interface, <code>reversi.Ai</code>, that you can implement by
+calling the methods you wrote in the various tasks for this assignment. An
+implementation will look something like this:</p>
+<pre><code class="language-java">import reversi.Ai;
+import reversi.Reversi;
+import reversi.SimpleTree;
+import reversi.State;
+
+public class MyAi implements Ai {
+    @Override
+    public SimpleTree&lt;State&gt; emptyTree() {
+        return null; // TODO: create an instance of your tree class with a null
+                     // state and no children
+    }
+
+    @Override
+    public int heuristic(Reversi game) {
+        return Heuristic.heuristic(game);
+    }
+
+    @Override
+    public SimpleTree&lt;State&gt; generateTree(Reversi game, Reversi.Pos move, int height) {
+        return Minimax.generateTree(game, move, height);
+    }
+
+    @Override
+    void scoreMin(SimpleTree&lt;State&gt; tree) {
+        Minimax.scoreMin(tree);
+    }
+
+    @Override
+    void scoreMax(SimpleTree&lt;State&gt; tree) {
+        Minimax.scoreMax(tree);
+    }
+
+    // also override growTree if you implemented that method and want to use it
+    // instead of generateTree, scoreMin, and scoreMax
+}
+</code></pre>
+<p>You can run the game and play against your AI by creating a new instance of
+<code>reversi.App</code> and passing your AI implementation:</p>
+<pre><code class="language-java">import reversi.App;
+
+public class MyApp {
+    public static void main(String[] args) {
+        new App(new MyAi());
+    }
+}
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="schedule"><a class="header" href="#schedule">Schedule</a></h1>
 <p>This is a tentative schedule for topics, assigned readings, and activities.
